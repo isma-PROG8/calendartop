@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 import { Navbar } from "@/components/navbar";
 import { authOptions } from "@/lib/auth";
+import { CalendarBoard } from "@/components/calendar-board";
 
 async function UserGreeting() {
   const session = await getServerSession(authOptions);
@@ -15,8 +16,9 @@ export default function DashboardPage() {
       <Navbar />
       <main className="mx-auto w-full max-w-5xl flex-1 p-6">
         <Suspense fallback={<p>Cargando...</p>}>
-          <UserGreeting />
-        </Suspense>
+        <UserGreeting />
+        <CalendarBoard />
+      </Suspense>
       </main>
     </>
   );
